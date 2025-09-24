@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jowa Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .table-container {
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .glow {
+            animation: glowEffect 2s infinite alternate;
+        }
+        
+        @keyframes glowEffect {
+            from { box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #e60073, 0 0 20px #e60073; }
+            to { box-shadow: 0 0 10px #fff, 0 0 20px #ff4da6, 0 0 30px #ff4da6, 0 0 40px #ff4da6; }
+        }
+        
+        .clicked {
+            background-color: #ff6b6b !important;
+            color: white !important;
+            transform: scale(1.02);
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .voice-indicator.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Jowa Calculator 🧮</h1>
+        
+        <!-- Years to Seconds Table -->
+        <div class="table-container">
+            <table id="yearsTable">
+                <thead>
+                    <tr>
+                        <th>Years</th>
+                        <th>Calculation</th>
+                        <th>Total Jowas</th>
+                        <th>Billion Jowas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>1 × 365 × 31,536,000</td><td>11,506,400,000</td><td>11.5</td></tr>
+                    <tr><td>2</td><td>2 × 365 × 31,536,000</td><td>23,012,800,000</td><td>23.0</td></tr>
+                    <tr><td>3</td><td>3 × 365 × 31,536,000</td><td>34,519,200,000</td><td>34.5</td></tr>
+                    <tr><td>4</td><td>4 × 365 × 31,536,000</td><td>46,025,600,000</td><td>46.0</td></tr>
+                    <tr><td>5</td><td>5 × 365 × 31,536,000</td><td>57,532,000,000</td><td>57.5</td></tr>
+                    <tr><td>6</td><td>6 × 365 × 31,536,000</td><td>69,038,400,000</td><td>69.0</td></tr>
+                    <tr><td>7</td><td>7 × 365 × 31,536,000</td><td>80,544,800,000</td><td>80.5</td></tr>
+                    <tr><td>8</td><td>8 × 365 × 31,536,000</td><td>92,051,200,000</td><td>92.0</td></tr>
+                    <tr><td>9</td><td>9 × 365 × 31,536,000</td><td>103,557,600,000</td><td>103.5</td></tr>
+                    <tr><td>10</td><td>10 × 365 × 31,536,000</td><td>115,064,000,000</td><td>115.0</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Monthly Days Table -->
+        <div class="table-container">
+            <table id="monthlyTable">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Calculation</th>
+                        <th>Total Jowas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>1 × 1</td><td>1</td></tr>
+                    <tr><td>2</td><td>2 × 2</td><td>4</td></tr>
+                    <tr><td>3</td><td>3 × 3</td><td>9</td></tr>
+                    <tr><td>4</td><td>4 × 4</td><td>16</td></tr>
+                    <tr><td>5</td><td>5 × 5</td><td>25</td></tr>
+                    <tr><td>6</td><td>6 × 6</td><td>36</td></tr>
+                    <tr><td>7</td><td>7 × 7</td><td>49</td></tr>
+                    <tr><td>8</td><td>8 × 8</td><td>64</td></tr>
+                    <tr><td>9</td><td>9 × 9</td><td>81</td></tr>
+                    <tr><td>10</td><td>10 × 10</td><td>100</td></tr>
+                    <tr><td>11</td><td>11 × 11</td><td>121</td></tr>
+                    <tr><td>12</td><td>12 × 12</td><td>144</td></tr>
+                    <tr><td>13</td><td>13 × 13</td><td>169</td></tr>
+                    <tr><td>14</td><td>14 × 14</td><td>196</td></tr>
+                    <tr><td>15</td><td>15 × 15</td><td>225</td></tr>
+                    <tr><td>16</td><td>16 × 16</td><td>256</td></tr>
+                    <tr><td>17</td><td>17 × 17</td><td>289</td></tr>
+                    <tr><td>18</td><td>18 × 18</td><td>324</td></tr>
+                    <tr><td>19</td><td>19 × 19</td><td>361</td></tr>
+                    <tr><td>20</td><td>20 × 20</td><td>400</td></tr>
+                    <tr><td>21</td><td>21 × 21</td><td>441</td></tr>
+                    <tr><td>22</td><td>22 × 22</td><td>484</td></tr>
+                    <tr><td>23</td><td>23 × 23</td><td>529</td></tr>
+                    <tr><td>24</td><td>24 × 24</td><td>576</td></tr>
+                    <tr><td>25</td><td>25 × 25</td><td>625</td></tr>
+                    <tr><td>26</td><td>26 × 26</td><td>676</td></tr>
+                    <tr><td>27</td><td>27 × 27</td><td>729</td></tr>
+                    <tr><td>28</td><td>28 × 28</td><td>784</td></tr>
+                    <tr><td>29</td><td>29 × 29</td><td>841</td></tr>
+                    <tr><td>30</td><td>30 × 30</td><td>900</td></tr>
+                    <tr><td>31</td><td>31 × 31</td><td>961</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Monthly Totals Table -->
+        <div class="table-container">
+            <table id="monthlyTotalsTable">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Days</th>
+                        <th>Total Jowas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>January</td><td>31</td><td>961</td></tr>
+                    <tr><td>February</td><td>28</td><td>784</td></tr>
+                    <tr><td>March</td><td>31</td><td>961</td></tr>
+                    <tr><td>April</td><td>30</td><td>900</td></tr>
+                    <tr><td>May</td><td>31</td><td>961</td></tr>
+                    <tr><td>June</td><td>30</td><td>900</td></tr>
+                    <tr><td>July</td><td>31</td><td>961</td></tr>
+                    <tr><td>August</td><td>31</td><td>961</td></tr>
+                    <tr><td>September</td><td>30</td><td>900</td></tr>
+                    <tr><td>October</td><td>31</td><td>961</td></tr>
+                    <tr><td>November</td><td>30</td><td>900</td></tr>
+                    <tr><td>December</td><td>31</td><td>961</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Yearly Totals Table -->
+        <div class="table-container">
+            <table id="yearlyTotalsTable">
+                <thead>
+                    <tr>
+                        <th>Years</th>
+                        <th>Type</th>
+                        <th>Total Jowas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>No Leap Year</td><td>4,055,515</td></tr>
+                    <tr><td>2</td><td>No Leap Year</td><td>8,111,030</td></tr>
+                    <tr><td>3</td><td>No Leap Year</td><td>12,166,545</td></tr>
+                    <tr><td>4</td><td>No Leap Year</td><td>16,222,060</td></tr>
+                    <tr><td>5</td><td>No Leap Year</td><td>20,277,575</td></tr>
+                    <tr><td>6</td><td>No Leap Year</td><td>24,333,090</td></tr>
+                    <tr><td>7</td><td>No Leap Year</td><td>28,388,605</td></tr>
+                    <tr><td>8</td><td>No Leap Year</td><td>32,444,120</td></tr>
+                    <tr><td>9</td><td>No Leap Year</td><td>36,499,635</td></tr>
+                    <tr><td>10</td><td>No Leap Year</td><td>40,555,150</td></tr>
+                    
+                    <tr><td>1</td><td>With Leap Year</td><td>4,087,488</td></tr>
+                    <tr><td>2</td><td>With Leap Year</td><td>8,174,976</td></tr>
+                    <tr><td>3</td><td>With Leap Year</td><td>12,262,464</td></tr>
+                    <tr><td>4</td><td>With Leap Year</td><td>16,349,952</td></tr>
+                    <tr><td>5</td><td>With Leap Year</td><td>20,437,440</td></tr>
+                    <tr><td>6</td><td>With Leap Year</td><td>24,524,928</td></tr>
+                    <tr><td>7</td><td>With Leap Year</td><td>28,612,416</td></tr>
+                    <tr><td>8</td><td>With Leap Year</td><td>32,699,904</td></tr>
+                    <tr><td>9</td><td>With Leap Year</td><td>36,787,392</td></tr>
+                    <tr><td>10</td><td>With Leap Year</td><td>40,874,880</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="voice-indicator" id="voiceIndicator">Voice Activated</div>
+
+    <script>
+        // Audio context for speech synthesis
+        const synth = window.speechSynthesis;
+        
+        // Function to speak text
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+                synth.speak(utterance);
+                
+                // Show voice indicator
+                const indicator = document.getElementById('voiceIndicator');
+                indicator.classList.add('show');
+                setTimeout(() => {
+                    indicator.classList.remove('show');
+                }, 2000);
+            }
+        }
+        
+        // Add click event listeners to all tables
+        document.querySelectorAll('table').forEach(table => {
+            table.addEventListener('click', function(e) {
+                const target = e.target;
+                
+                // Skip if clicking on header or non-table cell
+                if (!target.closest('tbody') || target.tagName === 'TH') return;
+                
+                // Apply glow effect
+                target.classList.add('glow');
+                
+                // Change color and add clicked class
+                target.classList.add('clicked');
+                
+                // Get row data
+                const row = target.parentElement;
+                const cells = Array.from(row.cells);
+                const rowData = cells.map(cell => cell.textContent.trim());
+                
+                // Speak the row data
+                const textToSpeak = `Row data: ${rowData.join(', ')}`;
+                speak(textToSpeak);
+                
+                // Remove classes after animation
+                setTimeout(() => {
+                    target.classList.remove('glow', 'clicked');
+                }, 2000);
+            });
+        });
+        
+        // Initial voice announcement
+        window.addEventListener('load', () => {
+            speak("Welcome to the Jowa Calculator. Click on any table cell to hear its contents spoken aloud.");
+        });
+    </script>
+</body>
+</html>
